@@ -239,6 +239,7 @@ h3 {
 }
 
 .skin-image {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 616 / 650;

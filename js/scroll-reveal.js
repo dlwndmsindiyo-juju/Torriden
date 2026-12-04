@@ -52,7 +52,11 @@ function setupScrollReveals(gsap, { offset = 24, prepareGrowth } = {}) {
     window.addEventListener("load", requestScan, { signal: events.signal });
     main.addEventListener("focusin", (event) => {
       const section = event.target.closest("main > section");
-      if (section && (pending.has(section) || section.style.opacity)) {
+      if (
+        section &&
+        event.target.matches(":focus-visible") &&
+        (pending.has(section) || section.style.opacity)
+      ) {
         context.revealSection(section, true);
       }
     }, { signal: events.signal });

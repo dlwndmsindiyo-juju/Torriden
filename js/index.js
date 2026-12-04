@@ -85,6 +85,17 @@ reducedMotion.addEventListener("change", () => {
 setAutoplay(autoplayEnabled);
 
 const tabs = [...document.querySelectorAll(".skin-tabs [role='tab']")];
+const skinVideos = document.querySelectorAll(".skin-panel video");
+
+function syncSkinPlayback() {
+  for (const video of skinVideos) {
+    if (reducedMotion.matches || video.closest("[hidden]")) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  }
+}
 
 function selectTab(selectedTab) {
   tabs.forEach((tab) => {
@@ -94,6 +105,7 @@ function selectTab(selectedTab) {
     tab.tabIndex = active ? 0 : -1;
     panel.hidden = !active;
   });
+  syncSkinPlayback();
 }
 
 tabs.forEach((tab, index) => {
@@ -124,42 +136,8 @@ tabs.forEach((tab, index) => {
   });
 });
 
-document.querySelectorAll(".skin-image[data-animation]").forEach((image) => {
-  const poster = image.getAttribute("src");
-  let inView = false;
-  let pendingLoad;
-
-  function updatePlayback() {
-    if (!inView || reducedMotion.matches || document.hidden) {
-      pendingLoad = null;
-      if (image.getAttribute("src") !== poster) image.src = poster;
-      return;
-    }
-
-    const animation = new Image();
-    pendingLoad = animation;
-    animation.addEventListener(
-      "load",
-      () => {
-        if (pendingLoad !== animation || image.closest("[hidden]")) return;
-        image.src = image.dataset.animation;
-      },
-      { once: true },
-    );
-    animation.src = image.dataset.animation;
-  }
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-      updatePlayback();
-    },
-    { threshold: 0.25 },
-  );
-  observer.observe(image);
-  reducedMotion.addEventListener("change", updatePlayback);
-  document.addEventListener("visibilitychange", updatePlayback);
-});
+reducedMotion.addEventListener("change", syncSkinPlayback);
+syncSkinPlayback();
 
 function prepareGrowthAnimation(gsap, growth) {
   const chart = growth.querySelector(".growth-chart");
