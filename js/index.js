@@ -24,7 +24,13 @@ function showSlide(index) {
     slideAnimation = window.gsap.fromTo(
       slide.querySelector(".hero-copy"),
       { opacity: 0, x: 18 },
-      { opacity: 1, x: 0, duration: 0.45, ease: "power2.out", clearProps: "opacity,transform" },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.45,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+      },
     );
   }
 }
@@ -32,7 +38,13 @@ function showSlide(index) {
 function scheduleAutoplay() {
   window.clearTimeout(autoplayTimer);
   const slideHasFocus = slides[activeSlide].contains(document.activeElement);
-  if (!autoplayEnabled || document.hidden || slideHasFocus || hero.matches(":hover")) return;
+  if (
+    !autoplayEnabled ||
+    document.hidden ||
+    slideHasFocus ||
+    hero.matches(":hover")
+  )
+    return;
 
   autoplayTimer = window.setTimeout(() => {
     showSlide((activeSlide + 1) % slides.length);
@@ -62,7 +74,9 @@ autoplayButton.addEventListener("click", () => setAutoplay(!autoplayEnabled));
 hero.addEventListener("mouseenter", scheduleAutoplay);
 hero.addEventListener("mouseleave", scheduleAutoplay);
 hero.addEventListener("focusin", scheduleAutoplay);
-hero.addEventListener("focusout", () => window.requestAnimationFrame(scheduleAutoplay));
+hero.addEventListener("focusout", () =>
+  window.requestAnimationFrame(scheduleAutoplay),
+);
 document.addEventListener("visibilitychange", scheduleAutoplay);
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) slideAnimation?.revert();
@@ -79,7 +93,6 @@ function selectTab(selectedTab) {
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
     panel.hidden = !active;
-
   });
 }
 
@@ -114,12 +127,10 @@ tabs.forEach((tab, index) => {
 document.querySelectorAll(".skin-image[data-animation]").forEach((image) => {
   const poster = image.getAttribute("src");
   let inView = false;
-  let playbackTimer;
   let pendingLoad;
 
   function updatePlayback() {
     if (!inView || reducedMotion.matches || document.hidden) {
-      window.clearTimeout(playbackTimer);
       pendingLoad = null;
       if (image.getAttribute("src") !== poster) image.src = poster;
       return;
@@ -127,19 +138,24 @@ document.querySelectorAll(".skin-image[data-animation]").forEach((image) => {
 
     const animation = new Image();
     pendingLoad = animation;
-    animation.addEventListener("load", () => {
-      if (pendingLoad !== animation || image.closest("[hidden]")) return;
-      image.src = image.dataset.animation;
-      // End automatic motion within five seconds because there is no pause control.
-      playbackTimer = window.setTimeout(() => { image.src = poster; }, 4900);
-    }, { once: true });
+    animation.addEventListener(
+      "load",
+      () => {
+        if (pendingLoad !== animation || image.closest("[hidden]")) return;
+        image.src = image.dataset.animation;
+      },
+      { once: true },
+    );
     animation.src = image.dataset.animation;
   }
 
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-    updatePlayback();
-  }, { threshold: 0.25 });
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      updatePlayback();
+    },
+    { threshold: 0.25 },
+  );
   observer.observe(image);
   reducedMotion.addEventListener("change", updatePlayback);
   document.addEventListener("visibilitychange", updatePlayback);
@@ -158,8 +174,34 @@ function prepareGrowthAnimation(gsap, growth) {
   gsap.set(curve, { clipPath: "inset(0 100% 0 0)" });
   gsap.set(bubbles, { opacity: 0 });
 
+  const floating = gsap.timeline({ paused: true });
+  bubbles.forEach((bubble, index) => {
+    floating.to(
+      bubble,
+      {
+        xPercent: [3, -4, 3, -2, 4, -3][index],
+        yPercent: [-7, 5, -6, -5, 6, -7][index],
+        rotation: tilts[index] / 3,
+        duration: [2.4, 2.9, 2.6, 3, 2.5, 2.8][index],
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      },
+      index * 0.14,
+    );
+  });
+
+  let inView = false;
+  let introComplete = false;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    floating.paused(!inView || !introComplete);
+  });
+  observer.observe(growth);
+
   return {
     target: chart,
+    disconnect: () => observer.disconnect(),
     play() {
       const chartBounds = chart.getBoundingClientRect();
       const centerX = chartBounds.left + chartBounds.width / 2;
@@ -172,33 +214,66 @@ function prepareGrowthAnimation(gsap, growth) {
         };
       });
 
-      gsap.timeline()
-        .to(columns, { scaleY: 1, duration: 0.42, stagger: 0.18, ease: "power2.out" }, 0)
-        .to(values, { opacity: 1, y: 0, duration: 0.32, stagger: 0.18, ease: "power2.out" }, 0.2)
-        .to(curve, { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "power2.inOut" }, 0.38)
-        .fromTo(bubbles, {
-          x: (index) => launchOffsets[index].x,
-          y: (index) => launchOffsets[index].y,
-          scale: 0.22,
-          rotation: (index) => -tilts[index],
-          opacity: 0,
-        }, {
-          x: 0,
-          y: 0,
-          scale: 1,
-          rotation: (index) => tilts[index],
-          opacity: 1,
-          duration: 0.78,
-          stagger: 0.09,
-          ease: "back.out(1.4)",
-        }, 0.95)
-        .to(bubbles, {
-          rotation: 0,
-          duration: 0.72,
-          stagger: 0.09,
-          ease: "sine.inOut",
-          clearProps: "opacity,transform",
-        }, 1.73);
+      gsap
+        .timeline({
+          onComplete() {
+            introComplete = true;
+            if (inView) floating.play();
+          },
+        })
+        .to(
+          columns,
+          { scaleY: 1, duration: 0.42, stagger: 0.18, ease: "power2.out" },
+          0,
+        )
+        .to(
+          values,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.32,
+            stagger: 0.18,
+            ease: "power2.out",
+          },
+          0.2,
+        )
+        .to(
+          curve,
+          { clipPath: "inset(0 0% 0 0)", duration: 0.65, ease: "power2.inOut" },
+          0.38,
+        )
+        .fromTo(
+          bubbles,
+          {
+            x: (index) => launchOffsets[index].x,
+            y: (index) => launchOffsets[index].y,
+            scale: 0.22,
+            rotation: (index) => -tilts[index],
+            opacity: 0,
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotation: (index) => tilts[index],
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.09,
+            ease: "back.out(1.4)",
+          },
+          0.95,
+        )
+        .to(
+          bubbles,
+          {
+            rotation: 0,
+            duration: 0.72,
+            stagger: 0.09,
+            ease: "sine.inOut",
+            clearProps: "opacity,transform",
+          },
+          1.73,
+        );
     },
   };
 }
@@ -229,7 +304,8 @@ function setupScrollReveals(gsap) {
       frame = null;
       const triggerLine = window.innerHeight * 0.9;
       const ready = [...pending].filter(([element]) => {
-        const top = element.getBoundingClientRect().top - gsap.getProperty(element, "y");
+        const top =
+          element.getBoundingClientRect().top - gsap.getProperty(element, "y");
         return top <= triggerLine;
       });
 
@@ -244,29 +320,40 @@ function setupScrollReveals(gsap) {
       pending.set(section, () => context.revealSection(section));
     }
 
-    const growth = sections.find((section) => section.classList.contains("growth-wrap"));
-    if (growth) {
-      const { target, play } = prepareGrowthAnimation(gsap, growth);
-      pending.set(target, play);
-    }
+    const growth = sections.find((section) =>
+      section.classList.contains("growth-wrap"),
+    );
+    const growthAnimation = growth
+      ? prepareGrowthAnimation(gsap, growth)
+      : null;
+    if (growthAnimation)
+      pending.set(growthAnimation.target, growthAnimation.play);
 
     function requestScan() {
       if (frame === null) frame = window.requestAnimationFrame(context.scan);
     }
 
-    window.addEventListener("scroll", requestScan, { passive: true, signal: events.signal });
+    window.addEventListener("scroll", requestScan, {
+      passive: true,
+      signal: events.signal,
+    });
     window.addEventListener("resize", requestScan, { signal: events.signal });
-    document.querySelector("main").addEventListener("focusin", (event) => {
-      const section = event.target.closest("main > section");
-      if (section && (pending.has(section) || section.style.opacity)) {
-        context.revealSection(section, true);
-      }
-    }, { signal: events.signal });
+    document.querySelector("main").addEventListener(
+      "focusin",
+      (event) => {
+        const section = event.target.closest("main > section");
+        if (section && (pending.has(section) || section.style.opacity)) {
+          context.revealSection(section, true);
+        }
+      },
+      { signal: events.signal },
+    );
 
     requestScan();
 
     return () => {
       events.abort();
+      growthAnimation?.disconnect();
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   });

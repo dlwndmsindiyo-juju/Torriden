@@ -1,0 +1,642 @@
+.subpage .inner {
+  max-width: 1120px;
+}
+
+.sub-section {
+  padding-block: clamp(3.5rem, 8vw, 8rem);
+}
+
+.sub-intro {
+  margin-top: 0.75rem;
+  color: var(--black-color06);
+  font-size: var(--text-18);
+}
+
+.sub-cta {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.sub-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(24rem, 55.5vw, 50rem);
+  color: var(--point-white);
+}
+
+.sub-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--banner-shade);
+  content: "";
+}
+
+.sub-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sub-hero-copy {
+  text-shadow: 0 1px 6px var(--black-color01);
+}
+
+.sub-hero-copy h1 {
+  margin-block: 0.5rem;
+  color: inherit;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+}
+
+.company-hero .sub-hero-copy {
+  text-align: center;
+}
+
+.careers-hero::before {
+  background: url("../images/icons/careers-hero-overlay.svg") left center / auto 100% no-repeat;
+}
+
+.company-intro {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: var(--panel-tint);
+}
+
+.company-intro .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.company-growth {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  min-height: clamp(18rem, 37vw, 33rem);
+  margin-top: 2rem;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background-color: var(--surface-muted);
+}
+
+.company-growth-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.company-growth .growth-chart {
+  width: min(54%, 540px);
+  margin: 0;
+}
+
+.company-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.company-stats li {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--growth-serum-tint);
+  color: var(--black-color01);
+  text-align: center;
+  font-size: var(--text-14);
+}
+
+.company-stats li:nth-child(2) { background-color: var(--growth-revenue-tint); }
+.company-stats li:nth-child(3) { background-color: var(--growth-mask-tint); }
+.company-stats li:nth-child(4) { background-color: var(--growth-olive-young-tint); }
+.company-stats li:nth-child(5) { background-color: var(--growth-club-tint); }
+.company-stats li:nth-child(6) { background-color: var(--growth-sephora-tint); }
+
+.office-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  margin-top: 1.5rem;
+}
+
+.office-gallery li:first-child {
+  grid-column: 1 / -1;
+}
+
+.office-gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.office-gallery li:first-child img {
+  aspect-ratio: 1072 / 503;
+}
+
+.news-list {
+  max-width: 42rem;
+  margin-block: 2.5rem;
+}
+
+.news-category {
+  margin-top: 1rem;
+  color: var(--point-color01);
+  font-weight: var(--weight-semibold);
+}
+
+.news-category + .about-card-title {
+  margin-top: 0.375rem;
+}
+
+.careers-section .section-title,
+.careers-section .sub-intro {
+  text-align: center;
+}
+
+.recruitment-process {
+  margin: 2rem auto 0;
+}
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 3.5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.benefit-list img {
+  width: clamp(4rem, 10vw, 8rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.benefit-title,
+.job-title {
+  font-size: var(--text-18);
+}
+
+.benefit-title {
+  margin-top: 0.75rem;
+}
+
+.benefit-list p,
+.job-list p,
+.jobs-note {
+  margin-top: 0.375rem;
+  color: var(--black-color06);
+}
+
+.jobs-note {
+  margin-block: 1rem 2rem;
+  text-align: center;
+}
+
+.jobs-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.job-filters,
+.job-filters label {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+}
+
+.job-filters {
+  gap: 1rem;
+}
+
+.job-filters :is(input, select, button) {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color01);
+  border-radius: 0.375rem;
+  color: inherit;
+}
+
+.job-filters button {
+  cursor: pointer;
+  transition: background-color var(--interaction-transition);
+}
+
+.job-filters button:is(:hover, :focus-visible) {
+  background-color: var(--surface-muted);
+}
+
+.job-list li,
+.careers-faq li {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border-color01);
+}
+
+.careers-faq {
+  margin-top: 1.75rem;
+}
+
+.careers-faq summary {
+  padding-block: 0.5rem;
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+}
+
+.careers-faq p {
+  padding-block: 0.5rem;
+}
+
+.careers-faq a {
+  color: var(--point-color01);
+  text-decoration: underline;
+}
+
+.store-hero img {
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  object-fit: cover;
+}
+
+.store-section .section-title,
+.store-outro {
+  text-align: center;
+}
+
+.store-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 7vw, 7rem);
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.store-feature > img,
+.store-set-list .product-card > img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
+  background-color: color-mix(in srgb, var(--surface-muted) 80%, var(--point-white));
+}
+
+.store-feature p,
+.store-outro p {
+  margin-top: 1rem;
+}
+
+.store-product-name {
+  font-size: var(--text-20);
+  font-weight: var(--weight-bold);
+}
+
+.store-feature .primary-link,
+.store-outro .primary-link {
+  justify-content: center;
+  width: min(100%, 20rem);
+  margin-top: clamp(1.5rem, 4vw, 4rem);
+}
+
+.store-set-list .product-title {
+  font-size: var(--text-20);
+  font-weight: var(--weight-bold);
+}
+
+.store-set-list p {
+  margin-block: 0.5rem;
+}
+
+.store-set-list a {
+  gap: 0.5rem;
+}
+
+.brand-page {
+  position: relative;
+}
+
+.brand-stage,
+.brand-half {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+}
+
+.brand-stage {
+  min-block-size: max(36rem, calc(100svh - 96px));
+  overflow: clip;
+}
+
+.brand-stage-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-intro-logo {
+  width: min(76%, 780px);
+}
+
+.brand-stage-label {
+  position: absolute;
+  z-index: 1;
+  inset: 1.5rem clamp(1rem, 2vw, 2rem) auto;
+  display: flex;
+  justify-content: space-between;
+  color: var(--black-color01);
+  font: var(--type-gnb);
+}
+
+.brand-stage-label span {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: color-mix(in srgb, var(--point-white) 82%, transparent);
+}
+
+.brand-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-block-size: inherit;
+}
+
+.brand-half {
+  padding: clamp(1rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.brand-half > p {
+  color: var(--black-color01);
+  font-size: clamp(1rem, 2.25vw, 2rem);
+  font-weight: var(--weight-bold);
+}
+
+.brand-origin-landscape > p {
+  color: var(--point-white);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background-color: color-mix(in srgb, var(--black-color00) 55%, transparent);
+}
+
+.brand-process-list {
+  display: grid;
+  justify-items: center;
+  padding-block: 1rem;
+}
+
+.brand-process-list li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(8rem, 17vw, 15rem);
+  aspect-ratio: 1;
+  padding: 0.875rem;
+  border: 1px solid var(--point-white);
+  border-radius: 50%;
+  color: var(--black-color01);
+  background-color: color-mix(in srgb, var(--point-white) 85%, transparent);
+  font-weight: var(--weight-bold);
+}
+
+.brand-process-list li + li {
+  margin-top: -1.5rem;
+}
+
+.brand-process-skin li {
+  color: var(--point-white);
+  background-color: color-mix(in srgb, var(--point-color01) 90%, transparent);
+}
+
+.brand-process-arrow {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -0.5rem;
+  width: clamp(1.5rem, 3.5vw, 3.125rem);
+  margin-inline: auto;
+}
+
+.brand-stage-copy {
+  text-align: center;
+}
+
+.brand-definition .section-title,
+.brand-active .section-title {
+  color: var(--black-color01);
+}
+
+.brand-stage-copy p,
+.brand-definition-copy p,
+.brand-values p {
+  margin-top: 1rem;
+  font-weight: var(--weight-medium);
+}
+
+.brand-definition-copy {
+  text-align: left;
+}
+
+.brand-active .brand-stage-copy {
+  width: min(90%, 37rem);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background-color: color-mix(in srgb, var(--point-white) 72%, transparent);
+}
+
+.brand-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 4rem;
+}
+
+.brand-value-list,
+.brand-product-lines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.375rem, 1.5vw, 1.25rem);
+  text-align: center;
+}
+
+.brand-value-list li {
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  border: clamp(3px, 0.6vw, 10px) solid var(--point-white);
+  border-radius: 50%;
+  background-color: var(--point-color01);
+  color: var(--point-white);
+}
+
+.brand-value-list li:nth-child(2) { background-color: #267d49; }
+.brand-value-list li:nth-child(3) { background-color: #c63258; }
+
+.brand-product-lines {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: 4.5rem;
+}
+
+.brand-product-lines p {
+  margin-top: 0.75rem;
+  font-size: var(--text-14);
+}
+
+.brand-line-media {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: 50%;
+  background: var(--point-color01);
+}
+
+.brand-line-media img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-line-media .product-title {
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  background-color: color-mix(in srgb, var(--black-color00) 60%, transparent);
+  color: var(--point-white);
+  font-weight: var(--weight-bold);
+}
+
+.brand-outro {
+  min-block-size: 52svh;
+}
+
+.brand-control-anchor {
+  position: sticky;
+  top: calc(100svh - 7rem);
+  z-index: 2;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: clamp(0.5rem, 2.5vw, 2rem);
+  pointer-events: none;
+}
+
+.brand-controls {
+  align-self: start;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--black-color03);
+  color: var(--point-white);
+  pointer-events: auto;
+}
+
+.brand-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: background-color var(--interaction-transition);
+}
+
+.brand-controls button[aria-disabled="false"]:is(:hover, :focus-visible) {
+  background-color: var(--point-color01);
+}
+
+.brand-controls button:focus-visible {
+  outline: 2px solid var(--point-white);
+  outline-offset: -4px;
+}
+
+.brand-controls button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .company-intro .inner,
+  .jobs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .company-growth .growth-chart {
+    width: min(100%, 30rem);
+  }
+
+  .company-growth-image {
+    opacity: 0.45;
+  }
+
+  .company-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .benefit-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .store-feature,
+  .brand-split,
+  .brand-values {
+    grid-template-columns: 1fr;
+  }
+
+  .store-feature > img {
+    max-height: 30rem;
+  }
+
+  .brand-stage:not(.brand-intro, .brand-outro) {
+    min-block-size: 34rem;
+  }
+
+  .brand-half {
+    min-block-size: 18rem;
+    padding-block: 3.5rem 1.5rem;
+  }
+
+  .brand-stage-copy,
+  .brand-values,
+  .brand-product-lines {
+    padding-inline: 0.75rem;
+  }
+
+  .brand-values {
+    padding-block: 4.5rem;
+  }
+
+  .brand-value-list li {
+    gap: 0.25rem;
+    padding-inline: 0.125rem;
+    font-size: var(--text-12);
+  }
+
+  .brand-product-lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-line-media .product-title {
+    font-size: var(--text-14);
+  }
+}
