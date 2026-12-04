@@ -32,6 +32,12 @@
   --growth-revenue-highlight: rgb(255 255 255 / 30%);
   --growth-orb-blue: #529de7;
   --growth-orb-mint: #39e5a0;
+  --growth-bubble-sephora: linear-gradient(15deg, #fdd4e5, #feedf3);
+  --growth-bubble-club: linear-gradient(45deg, #fedb80, #feebba);
+  --growth-bubble-olive-young: linear-gradient(75deg, #cdec96, #b2d8d8);
+  --growth-bubble-sheet-mask: linear-gradient(90deg, #b5dcfc, #93d1d8);
+  --growth-bubble-revenue: linear-gradient(15deg, #f1aab8, #f6e2e7);
+  --growth-bubble-serum: linear-gradient(135deg, #b9f2f1, #86cee1);
 
   /* Text styles used in the finished screens */
   --font-body: "Noto Sans KR", sans-serif;
@@ -42,6 +48,7 @@
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
+  --weight-extrabold: 800;
   --leading-tight: 1.3;
   --leading-controls: 1.4;
   --leading-filter: 1.45;

@@ -6,12 +6,581 @@
     <title>토리든 Torriden</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="./images/icons/torriden-favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&amp;family=Noto+Sans:wght@500;600&amp;family=Noto+Sans+KR:wght@400..800&amp;display=swap"
+    />
     <link rel="stylesheet" href="./css/variable.css" />
     <link rel="stylesheet" href="./css/index.css" />
+    <script src="./js/gsap.min.js" defer></script>
+    <script src="./js/index.js" defer></script>
   </head>
   <body>
-    <header></header>
-    <main></main>
-    <footer></footer>
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
+    <div class="wrap">
+      <header>
+        <div class="inner">
+          <a href="./index.html"
+            ><img
+              class="header-logo"
+              src="./images/main/torriden-header-logo.webp"
+              alt="토리든 홈"
+          /></a>
+          <nav aria-label="주 메뉴">
+            <ul class="gnb">
+              <li><a href="./html/store.html">STORE</a></li>
+              <li><a href="./html/brand.html">BRAND</a></li>
+              <li><a href="./html/about.html">ABOUT</a></li>
+              <li><a href="./html/careers.html">CAREERS</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main id="main-content" tabindex="-1">
+        <h1 class="visually-hidden">토리든 Torriden</h1>
+        <section class="hero-wrap" aria-label="메인 배너">
+          <div class="hero-slide" data-hero-slide>
+            <img
+              class="hero-image"
+              src="./images/main/main-hero-one.webp"
+              alt=""
+            />
+            <img
+              class="hero-overlay"
+              src="./images/icons/hero-1-overlay.svg"
+              alt=""
+            />
+            <div class="inner">
+              <div class="hero-copy">
+                <p class="hero-title">
+                  <span class="text-line">DEEP DIVE</span>
+                  <span class="text-line">INTO YOUR SKIN</span>
+                </p>
+                <a
+                  class="hero-link"
+                  href="https://www.torriden.com/main/index.php"
+                  >토리든 공식몰 바로가기</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="hero-slide" data-hero-slide hidden>
+            <img
+              class="hero-image"
+              src="./images/main/main-hero-two.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="hero-overlay"
+              src="./images/icons/hero-2-overlay.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="inner">
+              <div class="hero-copy">
+                <p class="hero-title">ABOUT</p>
+                <a class="hero-link" href="#brand-story"
+                  >브랜드 스토리 바로가기</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="hero-slide" data-hero-slide hidden>
+            <img
+              class="hero-image"
+              src="./images/main/main-hero-three.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="hero-overlay"
+              src="./images/icons/hero-3-overlay.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="inner">
+              <div class="hero-copy">
+                <p class="hero-title">
+                  <span class="text-line">Torriden IS</span>
+                  <span class="text-line">MADE BY Torriden</span>
+                </p>
+                <a
+                  class="hero-link"
+                  href="https://www.torriden.com/main/index.php"
+                  >토리든 공식몰 바로가기</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="hero-controls" role="group" aria-label="메인 배너 선택">
+            <button
+              type="button"
+              data-hero-index="0"
+              aria-label="배너 1"
+              aria-pressed="true"
+            ></button>
+            <button
+              type="button"
+              data-hero-index="1"
+              aria-label="배너 2"
+              aria-pressed="false"
+            ></button>
+            <button
+              type="button"
+              data-hero-index="2"
+              aria-label="배너 3"
+              aria-pressed="false"
+            ></button>
+            <button
+              class="hero-autoplay"
+              type="button"
+              aria-label="배너 자동 넘김 시작"
+              hidden
+            >
+              <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </section>
+        <section class="skin-edit-wrap" aria-labelledby="skin-edit-title">
+          <div class="inner">
+            <h2 class="section-title" id="skin-edit-title">SKIN EDIT</h2>
+            <div class="skin-tabs" role="tablist" aria-label="피부 고민">
+              <button
+                type="button"
+                role="tab"
+                id="tab-hydration"
+                aria-controls="panel-hydration"
+                aria-selected="true"
+              >
+                수분·보습
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-soothing"
+                aria-controls="panel-soothing"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                민감·진정
+              </button>
+            </div>
+            <div
+              class="skin-panel"
+              role="tabpanel"
+              id="panel-hydration"
+              aria-labelledby="tab-hydration"
+              tabindex="0"
+            >
+              <div class="skin-media">
+                <img
+                  class="skin-image"
+                  src="./images/main/hydration-guide-poster.webp"
+                  data-animation="./images/gif/hydration-guide.gif"
+                  width="1080"
+                  height="1920"
+                  alt="물결 사이로 떠오르는 수분 방울"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="editorial-copy">
+                <h3 class="editorial-title">수분을 채우는 나만의 작은 습관</h3>
+                <p>
+                  <span class="text-line"
+                    >세안 후 첫 단계부터 마지막 보습까지</span
+                  >
+                  <span class="text-line"
+                    >가벼운 사용감과 촉촉한 마무리로 내 피부에 맞는 루틴을
+                    찾아보세요.</span
+                  >
+                </p>
+                <a class="editorial-link" href="#shelf-care"
+                  >보습 루틴 살펴보기<img
+                    class="link-arrow"
+                    src="./images/icons/arrow-right.svg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+              </div>
+            </div>
+            <div
+              class="skin-panel"
+              role="tabpanel"
+              id="panel-soothing"
+              aria-labelledby="tab-soothing"
+              tabindex="0"
+              hidden
+            >
+              <div class="skin-media">
+                <img
+                  class="skin-image"
+                  src="./images/main/dive-in-glow-mist-poster.webp"
+                  data-animation="./images/gif/dive-in-glow-mist.gif"
+                  width="900"
+                  height="1140"
+                  alt="다이브인 글로우 미스트"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="editorial-copy">
+                <h3 class="editorial-title">민감한 피부에도 편안하게</h3>
+                <p>
+                  <span class="text-line"
+                    >예민한 피부도 언제 어디서나 편안하게</span
+                  >
+                  <span class="text-line"
+                    >산뜻하고 빠른 쿨링 효과를 토리든으로 체험해보세요.</span
+                  >
+                </p>
+                <a
+                  class="editorial-link"
+                  href="https://www.torriden.com/main/index.php"
+                  >보습 루틴 살펴보기<img
+                    class="link-arrow"
+                    src="./images/icons/arrow-right.svg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="banner-wrap" aria-labelledby="promo-title">
+          <img
+            src="./images/main/promotional-banner.webp"
+            alt=""
+            width="1440"
+            height="725"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="visually-hidden">
+            <h2 id="promo-title">내 피부가 원하던 스킨케어</h2>
+            <p>Torriden · DEEP DIVE INTO YOUR SKIN</p>
+          </div>
+        </section>
+        <section
+          class="shelf-care-wrap"
+          id="shelf-care"
+          aria-labelledby="shelf-care-title"
+        >
+          <div class="inner">
+            <h2 class="section-title" id="shelf-care-title">SHELF CARE</h2>
+            <ul class="product-list">
+              <li class="product-card">
+                <img
+                  src="./images/main/routine-toner.webp"
+                  alt="다이브인 저분자 히알루론산 토너"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3 class="product-title">다이브인 저분자 히알루론산 토너</h3>
+                <p class="product-volume">300ml</p>
+                <div class="product-price">
+                  <span>23%</span> <strong>16,100원</strong> <del>21,000원</del>
+                </div>
+                <a
+                  href="https://www.torriden.com/goods/goods_list.php?cateCd=005002"
+                  aria-label="토너 자세히 보기 · 공식몰 상품 목록"
+                  >자세히 보기</a
+                >
+              </li>
+              <li class="product-card">
+                <img
+                  src="./images/main/routine-cream.webp"
+                  alt="다이브인 저분자 히알루론산 수딩 크림"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3 class="product-title">
+                  다이브인 저분자 히알루론산 수딩 크림
+                </h3>
+                <p class="product-volume">100ml (+스킨부스터 30ml)</p>
+                <div class="product-price">
+                  <span>23%</span> <strong>18,500원</strong> <del>24,000원</del>
+                </div>
+                <a
+                  href="https://www.torriden.com/goods/goods_list.php?cateCd=005004"
+                  aria-label="수딩 크림 자세히 보기 · 공식몰 상품 목록"
+                  >자세히 보기</a
+                >
+              </li>
+              <li class="product-card">
+                <img
+                  src="./images/main/routine-sheet-mask.webp"
+                  alt="다이브인 저분자 히알루론산 마스크"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3 class="product-title">다이브인 저분자 히알루론산 마스크</h3>
+                <p class="product-volume">27ml 10매</p>
+                <div class="product-price">
+                  <span>48%</span> <strong>15,500원</strong> <del>30,000원</del>
+                </div>
+                <a
+                  href="https://www.torriden.com/goods/goods_list.php?cateCd=005006"
+                  aria-label="마스크 자세히 보기 · 공식몰 상품 목록"
+                  >자세히 보기</a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section
+          class="brand-banner-wrap"
+          id="brand-story"
+          aria-labelledby="brand-title"
+        >
+          <img
+            class="banner-image"
+            src="./images/main/brand-editorial-banner.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="inner">
+            <div class="editorial-copy">
+              <p class="eyebrow">BRAND STORY</p>
+              <h2 class="editorial-title" id="brand-title">
+                피부를 위한 선택 토리든으로
+              </h2>
+              <p>성분을 넘어, 흡수 설계에 깊이 몰두하는 토리든을 만나보세요.</p>
+              <a
+                class="editorial-link"
+                href="https://www.torriden.com/service/company.php"
+                >브랜드 스토리 바로가기<img
+                  class="link-arrow"
+                  src="./images/icons/arrow-right.svg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+          </div>
+        </section>
+        <section class="growth-wrap" aria-labelledby="growth-title">
+          <div class="inner">
+            <h2 class="section-title" id="growth-title">GROWTH</h2>
+            <div class="growth-chart">
+              <ul class="growth-bars" aria-label="연도별 매출">
+                <li>
+                  <span class="growth-value">210억</span
+                  ><span class="growth-column" aria-hidden="true"></span
+                  ><span>2022년</span>
+                </li>
+                <li>
+                  <span class="growth-value">670억</span
+                  ><span class="growth-column" aria-hidden="true"></span
+                  ><span>2023년</span>
+                </li>
+                <li>
+                  <span class="growth-value">1,859억</span
+                  ><span class="growth-column" aria-hidden="true"></span
+                  ><span>2024년</span>
+                </li>
+                <li>
+                  <span class="growth-value">2,743억</span
+                  ><span class="growth-column" aria-hidden="true"></span
+                  ><span>2025년</span>
+                </li>
+              </ul>
+              <img
+                class="growth-curve"
+                src="./images/icons/growth-curve-main.svg"
+                alt=""
+                width="425"
+                height="281"
+              />
+            </div>
+            <ul class="growth-bubbles" aria-label="주요 성장 지표">
+              <li class="growth-bubble-sephora">
+                <span
+                  ><span class="text-line">미국 세포라 등</span>
+                  <span class="text-line">전 세계 41개국 진출</span></span
+                >
+              </li>
+              <li class="growth-bubble-club">
+                <span
+                  ><span class="text-line">올리브영</span>
+                  <span class="text-line">1000억</span>
+                  <span class="text-line">클럽 진입</span></span
+                >
+              </li>
+              <li class="growth-bubble-olive-young">
+                <span
+                  ><span class="text-line">올리브영</span>
+                  <span class="text-line">어워즈 10개</span>
+                  <span class="text-line">부문 수상</span></span
+                >
+              </li>
+              <li class="growth-bubble-sheet-mask">
+                <span
+                  ><span class="text-line">마스크팩</span>
+                  <span class="text-line">1억5000만장</span>
+                  <span class="text-line">누적 생산</span></span
+                >
+              </li>
+              <li class="growth-bubble-revenue">
+                <span
+                  ><span class="text-line">2025년</span>
+                  <span class="text-line">매출 2,743억 기록</span></span
+                >
+              </li>
+              <li class="growth-bubble-serum">
+                <span
+                  ><span class="text-line">히알루론산 세럼</span>
+                  <span class="text-line">2100만병</span>
+                  <span class="text-line">누적 생산</span></span
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="about-wrap" id="about" aria-labelledby="about-title">
+          <div class="inner">
+            <h2 class="section-title" id="about-title">ABOUT</h2>
+            <ul class="about-list">
+              <li>
+                <a
+                  class="about-card"
+                  href="https://www.torriden.com/board/list.php?bdId=archive"
+                  aria-labelledby="about-card-news"
+                >
+                  <div class="about-card-media">
+                    <img
+                      src="./images/main/brand-news-cover.webp"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 class="about-card-title" id="about-card-news">
+                    브랜드뉴스
+                  </h3>
+                  <p class="about-card-description">
+                    토리든의 새로운 소식을 만나보세요.
+                  </p>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="about-card"
+                  href="https://www.torriden.com/service/company.php"
+                  aria-labelledby="about-card-company"
+                >
+                  <div class="about-card-media">
+                    <img
+                      src="./images/about/office-main.webp"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 class="about-card-title" id="about-card-company">
+                    회사소개
+                  </h3>
+                  <p class="about-card-description">
+                    토리든의 성장 이야기를 살펴보세요.
+                  </p>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="about-card"
+                  href="https://torriden.ninehire.site/"
+                  aria-labelledby="about-card-careers"
+                >
+                  <div class="about-card-media">
+                    <img
+                      src="./images/careers/careers-hero.webp"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 class="about-card-title" id="about-card-careers">
+                    채용안내
+                  </h3>
+                  <p class="about-card-description">
+                    토리든과 함께할 토리더를 찾습니다.
+                  </p>
+                </a>
+              </li>
+            </ul>
+            <div class="about-cta">
+              <a
+                class="primary-link"
+                href="https://www.torriden.com/main/index.php"
+                >토리든 공식몰 바로가기</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="inner">
+          <div class="footer-top">
+            <a href="./index.html"
+              ><img
+                class="footer-logo"
+                src="./images/main/torriden-header-logo.webp"
+                alt="토리든 홈"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <nav aria-label="푸터 메뉴">
+              <ul class="gnb">
+                <li><a href="./html/store.html">STORE</a></li>
+                <li><a href="./html/brand.html">BRAND</a></li>
+                <li><a href="./html/about.html">ABOUT</a></li>
+                <li><a href="./html/careers.html">CAREERS</a></li>
+              </ul>
+            </nav>
+          </div>
+          <address>
+            <p>(주)토리든</p>
+            <p>대표: 권인구, 이윤희</p>
+            <p>
+              대전 본사: 대전광역시 서구 도안북로93번길 10-3 2층 · 서울 지사:
+              서울시 송파구 올림픽로 300, 롯데월드타워 26층
+            </p>
+            <p>토리든 연구소: 대전광역시 유성구 테크노4로 17, C동 314/315호</p>
+            <p>
+              사업자등록번호: 760-86-00222 · 통신판매업신고번호:
+              2019-대전서구-0605
+            </p>
+            <p>
+              고객센터 <a href="tel:1600-3584">1600-3584</a> · 운영시간 (월~금)
+              10:00~17:00 · 점심시간 11:50~13:20
+            </p>
+            <p>
+              <a href="mailto:info@torriden.com">info@torriden.com</a> ·
+              국내영업
+              <a href="mailto:sales2@torriden.com">sales2@torriden.com</a> ·
+              국내마케팅
+              <a href="mailto:mkt@torriden.com">mkt@torriden.com</a> ·
+              해외마케팅
+              <a href="mailto:global@torriden.com">global@torriden.com</a>
+            </p>
+          </address>
+          <p class="footer-copyright">
+            copyright © www.torriden.com All rights reserved.
+          </p>
+          <p class="footer-note">
+            개인 포트폴리오를 위한 비공식 리뉴얼 디자인입니다.
+          </p>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
