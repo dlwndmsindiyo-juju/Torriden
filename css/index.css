@@ -1,0 +1,47 @@
+body {
+  background-color: var(--point-white);
+  color: var(--black-color03);
+  font: var(--type-body);
+  letter-spacing: var(--tracking-default);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--black-color01);
+}
+
+h1 {
+  font: var(--type-hero);
+}
+
+h2 {
+  font: var(--type-section-title);
+}
+
+h3 {
+  font: var(--weight-bold) var(--text-24) / var(--leading-default)
+    var(--font-body);
+}
+
+header nav {
+  font: var(--type-gnb);
+}
+
+header nav [aria-current="page"] {
+  color: var(--point-color01);
+  font-weight: var(--weight-bold);
+}
+
+footer {
+  color: var(--black-color06);
+  font: var(--type-footer);
+}
