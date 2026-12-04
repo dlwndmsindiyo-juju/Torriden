@@ -21,12 +21,12 @@
   /* Artwork overlays */
   --banner-shade-light: rgb(0 0 0 / 10%);
   --banner-shade: rgb(0 0 0 / 20%);
-  --growth-serum-tint: rgb(13 106 197 / 40%);
-  --growth-revenue-tint: rgb(13 106 197 / 45%);
-  --growth-mask-tint: rgb(13 106 197 / 50%);
-  --growth-olive-young-tint: rgb(13 106 197 / 55%);
-  --growth-club-tint: rgb(13 106 197 / 60%);
-  --growth-sephora-tint: rgb(13 106 197 / 70%);
+  --growth-serum-tint: #dceffc;
+  --growth-revenue-tint: #b5d8f4;
+  --growth-mask-tint: #87b9e6;
+  --growth-olive-young-tint: #548fca;
+  --growth-club-tint: #2767a9;
+  --growth-sephora-tint: #082f60;
   --growth-mask-highlight: rgb(132 194 255 / 50%);
   --growth-serum-highlight: rgb(53 238 186 / 20%);
   --growth-revenue-highlight: rgb(255 255 255 / 30%);

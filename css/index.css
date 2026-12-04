@@ -38,15 +38,15 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--point-color01);
-  outline-offset: 4px;
+  outline: 0.1875rem solid var(--point-color01);
+  outline-offset: 0.25rem;
 }
 
 .visually-hidden,
 .skip-link:not(:focus) {
   position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -66,7 +66,7 @@ h3 {
 }
 
 .inner {
-  width: min(100% - 2 * clamp(1.25rem, 4vw, 3.5rem), 1328px);
+  width: min(100% - 2 * clamp(1.25rem, 4vw, 3.5rem), 83rem);
   margin-inline: auto;
 }
 
@@ -115,7 +115,7 @@ h3 {
   width: fit-content;
   max-width: 100%;
   color: var(--point-white);
-  text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+  text-shadow: 0 0.0625rem 0.25rem rgb(0 0 0 / 70%);
 }
 
 .hero-title {
@@ -125,16 +125,16 @@ h3 {
 .primary-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
+  border: 0.0625rem solid currentColor;
+  border-radius: 62.4375rem;
   font-weight: var(--weight-bold);
 }
 
 .hero-link {
   position: relative;
-  min-height: 42px;
+  min-height: 2.625rem;
   padding: 0.5rem 1.125rem;
   margin-top: 1rem;
   font-size: var(--text-16);
@@ -142,7 +142,7 @@ h3 {
 
 .hero-link::after {
   position: absolute;
-  inset: -1px 0;
+  inset: -0.0625rem 0;
   content: "";
 }
 
@@ -165,8 +165,8 @@ h3 {
 .hero-controls button {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   cursor: pointer;
 }
 
@@ -174,9 +174,9 @@ h3 {
   content: "";
   width: 0.375rem;
   height: 0.375rem;
-  border: 1px solid var(--point-white);
+  border: 0.0625rem solid var(--point-white);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--black-color01);
+  box-shadow: 0 0 0 0.0625rem var(--black-color01);
 }
 
 .hero-controls button[aria-pressed="true"]::before {
@@ -187,8 +187,8 @@ h3 {
   color: var(--point-white);
   font-size: var(--text-12);
   text-shadow:
-    0 0 3px var(--black-color00),
-    0 1px 2px var(--black-color00);
+    0 0 0.1875rem var(--black-color00),
+    0 0.0625rem 0.125rem var(--black-color00);
   transition: transform var(--interaction-transition);
 }
 
@@ -215,7 +215,7 @@ h3 {
   margin-top: 2rem;
 }
 .skin-tabs button {
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.75rem 1.125rem;
   cursor: pointer;
   border-radius: 0.375rem 0.375rem 0 0;
@@ -261,16 +261,16 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   max-width: 30rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: var(--point-color01);
   font-size: var(--text-15);
   font-weight: var(--weight-bold);
 }
 
 .link-arrow {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 1.5rem;
   border-radius: 50%;
   background: var(--point-color01);
 }
@@ -325,7 +325,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-height: 44px;
+  min-height: 2.75rem;
 }
 
 .brand-banner-wrap {
@@ -351,7 +351,7 @@ h3 {
 
 .growth-wrap .inner {
   position: relative;
-  min-height: min(102vw, 1460px);
+  min-height: min(102vw, 91.25rem);
   padding-block: clamp(8rem, 29vw, 26rem);
 }
 
@@ -361,7 +361,7 @@ h3 {
 
 .growth-chart {
   position: relative;
-  width: min(40%, 540px);
+  width: min(40%, 33.75rem);
   margin: clamp(1rem, 5vw, 4.5rem) auto 0;
   color: var(--black-color00);
   font: var(--weight-medium) var(--text-16) / var(--leading-tight)
@@ -410,7 +410,7 @@ h3 {
   align-self: end;
   width: 62%;
   height: var(--column-height);
-  border-radius: 999px 999px 0 0;
+  border-radius: 62.4375rem 62.4375rem 0 0;
   background: linear-gradient(#ccc, var(--point-white));
 }
 
@@ -420,7 +420,7 @@ h3 {
 
 .growth-bars li:last-child .growth-value {
   padding: 0.25rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: var(--point-color01);
   color: var(--point-white);
   white-space: nowrap;
@@ -428,7 +428,7 @@ h3 {
 
 .growth-bars li:last-child .growth-value::after {
   position: absolute;
-  top: calc(100% - 1px);
+  top: calc(100% - 0.0625rem);
   left: 50%;
   width: 0.75rem;
   height: 0.5rem;
@@ -450,7 +450,7 @@ h3 {
   position: absolute;
   display: grid;
   place-items: center;
-  width: min(16.1vw, 216px);
+  width: min(16.1vw, 13.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--bubble-fill);
@@ -642,7 +642,7 @@ h3 {
     margin-left: 0;
   }
   .growth-chart {
-    width: min(100%, 480px);
+    width: min(100%, 30rem);
     margin-top: 2rem;
   }
   .growth-bubbles {

@@ -15,7 +15,7 @@ footer {
 }
 
 .footer-logo {
-  width: 196px;
+  width: 12.25rem;
   filter: brightness(0) invert(1);
   transition: opacity var(--interaction-transition);
 }

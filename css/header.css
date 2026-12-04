@@ -5,7 +5,7 @@ header .inner,
 }
 
 header .inner {
-  min-height: 96px;
+  min-height: 6rem;
   justify-content: space-between;
   gap: 1.25rem;
 }
@@ -20,7 +20,7 @@ header nav [aria-current="page"] {
 }
 
 .header-logo {
-  width: 155px;
+  width: 9.6875rem;
   transition: opacity var(--interaction-transition);
 }
 
@@ -36,7 +36,7 @@ a:is(:hover, :focus-visible) > .header-logo {
 .gnb a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   transition: font-weight var(--interaction-transition);
 }
 
@@ -52,7 +52,7 @@ a:is(:hover, :focus-visible) > .header-logo {
   }
 
   .header-logo {
-    width: 125px;
+    width: 7.8125rem;
   }
 
   .gnb {
