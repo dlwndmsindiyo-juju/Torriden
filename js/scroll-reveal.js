@@ -43,6 +43,20 @@ function setupScrollReveals(gsap, { offset = 24, prepareGrowth } = {}) {
     const growthAnimation = growth ? prepareGrowth(gsap, growth) : null;
     if (growthAnimation) pending.set(growthAnimation.target, growthAnimation.play);
 
+    const companyStats = main.querySelector(".company-stats");
+    if (companyStats) {
+      const items = companyStats.querySelectorAll(":scope > li");
+      const revealStats = gsap.from(items, {
+        opacity: 0,
+        y: 16,
+        duration: 0.4,
+        stagger: 0.17,
+        ease: "power2.out",
+        paused: true,
+      });
+      pending.set(companyStats, () => revealStats.play());
+    }
+
     function requestScan() {
       if (frame === null && pending.size) frame = window.requestAnimationFrame(context.scan);
     }
@@ -74,4 +88,11 @@ if (window.gsap && document.currentScript?.hasAttribute("data-scroll-reveal")) {
   setupScrollReveals(window.gsap, {
     offset: document.currentScript.dataset.scrollReveal === "fade" ? 0 : 24,
   });
+}
+
+for (const photo of document.querySelectorAll(".company-page :is(.company-growth-image, .office-gallery img)")) {
+  if (photo.complete) continue;
+
+  photo.classList.add("photo-loading");
+  photo.decode().catch(() => {}).then(() => photo.classList.remove("photo-loading"));
 }

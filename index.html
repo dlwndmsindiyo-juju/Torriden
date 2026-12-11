@@ -45,93 +45,13 @@
       <main id="main-content" tabindex="-1">
         <h1 class="visually-hidden">토리든 Torriden</h1>
         <section class="hero-wrap" aria-label="메인 배너">
-          <div class="hero-slide" data-hero-slide>
-            <img
-              class="hero-image"
-              src="./images/main/main-hero-one.webp"
-              alt=""
-            />
-            <div class="inner">
-              <div class="hero-copy">
-                <p class="hero-title">
-                  <span class="text-line">DEEP DIVE</span>
-                  <span class="text-line">INTO YOUR SKIN</span>
-                </p>
-                <a
-                  class="hero-link"
-                  href="https://www.torriden.com/main/index.php"
-                  >토리든 공식몰 바로가기</a
-                >
-              </div>
-            </div>
+          <div class="hero-media">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="./images/main/dive-in-hero-poster.webp" />
+              <img class="hero-image" src="./images/gif/dive-in-hero.gif" alt="토리든 다이브인 세럼, 마스크, 수딩 크림" />
+            </picture>
           </div>
-          <div class="hero-slide" data-hero-slide hidden>
-            <img
-              class="hero-image"
-              src="./images/main/main-hero-two.webp"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="inner">
-              <div class="hero-copy">
-                <p class="hero-title">ABOUT</p>
-                <a class="hero-link" href="./html/brand.html"
-                  >브랜드 스토리 바로가기</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="hero-slide" data-hero-slide hidden>
-            <img
-              class="hero-image"
-              src="./images/main/main-hero-three.webp"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="inner">
-              <div class="hero-copy">
-                <p class="hero-title">
-                  <span class="text-line">Torriden IS</span>
-                  <span class="text-line">MADE BY Torriden</span>
-                </p>
-                <a
-                  class="hero-link"
-                  href="https://www.torriden.com/main/index.php"
-                  >토리든 공식몰 바로가기</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="hero-controls" role="group" aria-label="메인 배너 선택">
-            <button
-              type="button"
-              data-hero-index="0"
-              aria-label="배너 1"
-              aria-pressed="true"
-            ></button>
-            <button
-              type="button"
-              data-hero-index="1"
-              aria-label="배너 2"
-              aria-pressed="false"
-            ></button>
-            <button
-              type="button"
-              data-hero-index="2"
-              aria-label="배너 3"
-              aria-pressed="false"
-            ></button>
-            <button
-              class="hero-autoplay"
-              type="button"
-              aria-label="배너 자동 넘김 시작"
-              hidden
-            >
-              <span aria-hidden="true">▶</span>
-            </button>
-          </div>
+          <a class="hero-link" href="https://www.torriden.com/main/index.php">공식 스토어 바로가기</a>
         </section>
         <section class="skin-edit-wrap" aria-labelledby="skin-edit-title">
           <div class="inner">
@@ -162,7 +82,6 @@
               role="tabpanel"
               id="panel-hydration"
               aria-labelledby="tab-hydration"
-              tabindex="0"
             >
               <div class="skin-media">
                 <video
@@ -189,14 +108,8 @@
                     찾아보세요.</span
                   >
                 </p>
-                <a class="editorial-link" href="#shelf-care"
-                  >보습 루틴 살펴보기<img
-                    class="link-arrow"
-                    src="./images/icons/arrow-right.svg"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                /></a>
+                <a class="skin-routine-link" href="#shelf-care"
+                  >보습 루틴 살펴보기</a>
               </div>
             </div>
             <div
@@ -204,7 +117,6 @@
               role="tabpanel"
               id="panel-soothing"
               aria-labelledby="tab-soothing"
-              tabindex="0"
               hidden
             >
               <div class="skin-media">
@@ -232,15 +144,9 @@
                   >
                 </p>
                 <a
-                  class="editorial-link"
+                  class="skin-routine-link"
                   href="https://www.torriden.com/main/index.php"
-                  >보습 루틴 살펴보기<img
-                    class="link-arrow"
-                    src="./images/icons/arrow-right.svg"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                /></a>
+                  >보습 루틴 살펴보기</a>
               </div>
             </div>
           </div>
@@ -337,15 +243,9 @@
               </h2>
               <p>성분을 넘어, 흡수 설계에 깊이 몰두하는 토리든을 만나보세요.</p>
               <a
-                class="editorial-link"
+                class="primary-link"
                 href="./html/brand.html"
-                >브랜드 스토리 바로가기<img
-                  class="link-arrow"
-                  src="./images/icons/arrow-right.svg"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-              /></a>
+                >브랜드 스토리 바로가기</a>
             </div>
           </div>
         </section>

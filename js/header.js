@@ -42,3 +42,31 @@ mobileHeader.addEventListener("focusout", (event) => {
 });
 mobileMenuQuery.addEventListener("change", () => setMobileMenu(false));
 setMobileMenu(false);
+
+const backToTopButton = document.createElement("button");
+const pageContent = document.querySelector("main");
+const backToTopTrack = document.createElement("div");
+backToTopTrack.className = "back-to-top-track";
+pageContent.classList.add("has-back-to-top");
+const backToTopIcon = document.createElement("img");
+backToTopIcon.src = new URL("../images/icons/align-to-top.svg", document.currentScript.src).href;
+backToTopIcon.alt = "";
+backToTopButton.type = "button";
+backToTopButton.className = "back-to-top";
+backToTopButton.setAttribute("aria-label", "페이지 맨 위로");
+backToTopButton.append(backToTopIcon);
+backToTopTrack.append(backToTopButton);
+pageContent.append(backToTopTrack);
+
+function updateBackToTop() {
+  backToTopButton.hidden = window.scrollY < window.innerHeight;
+}
+
+backToTopButton.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (mobileHeader.querySelector("a") ?? mobileMenuButton).focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+});
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+window.addEventListener("resize", updateBackToTop);
+updateBackToTop();

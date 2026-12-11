@@ -1,3 +1,10 @@
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--point-white);
+}
+
 header .inner,
 .gnb {
   display: flex;
@@ -72,16 +79,6 @@ a:is(:hover, :focus-visible) > .header-logo {
 
   .gnb li {
     inline-size: 3.875rem;
-  }
-
-  header.has-mobile-menu {
-    position: relative;
-    z-index: 10;
-    background: var(--point-white);
-  }
-
-  .brand-page-shell > header.has-mobile-menu {
-    position: sticky;
   }
 
   .has-mobile-menu .inner {
