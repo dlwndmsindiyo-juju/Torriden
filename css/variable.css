@@ -88,6 +88,46 @@
     var(--font-gnb);
 }
 
+@media (min-width: 47.5625rem) and (max-width: 1024px) {
+  :root {
+    --text-15: 0.8125rem;
+    --text-16: 0.875rem;
+    --text-17: 0.9375rem;
+    --text-18: 0.9375rem;
+    --text-20: 1rem;
+    --text-22: 1.125rem;
+    --text-24: 1.1875rem;
+    --text-25: 1.375rem;
+    --text-28: 1.5rem;
+    --text-32: 1.75rem;
+    --text-34: 1.8125rem;
+    --text-36: 1.9375rem;
+    --text-38: 2rem;
+    --text-48: 2.125rem;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --mobile-section-title: clamp(var(--text-22), 5.3vw, var(--text-32));
+    --text-14: 0.8125rem;
+    --text-15: 0.8125rem;
+    --text-16: 0.875rem;
+    --text-17: 0.9375rem;
+    --text-18: 0.9375rem;
+    --text-20: 1rem;
+    --text-22: 1.125rem;
+    --text-24: 1.1875rem;
+    --text-25: 1.25rem;
+    --text-28: 1.375rem;
+    --text-32: 1.5rem;
+    --text-34: 1.625rem;
+    --text-36: 1.75rem;
+    --text-38: 1.875rem;
+    --text-48: 1.75rem;
+  }
+}
+
 /* 기본 세팅 */
 * {
   margin: 0;

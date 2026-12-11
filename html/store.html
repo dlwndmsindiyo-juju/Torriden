@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="../css/variable.css" />
     <link rel="stylesheet" href="../css/index.css" />
     <link rel="stylesheet" href="../css/header.css" />
+    <script src="../js/header.js" defer></script>
+    <script src="../js/mobile-carousel.js" defer></script>
     <link rel="stylesheet" href="../css/footer.css" />
     <link rel="stylesheet" href="../css/subpage.css" />
     <script src="../js/gsap.min.js" defer></script>
@@ -42,8 +44,14 @@
       </header>
       <main class="subpage store-page" id="main-content" tabindex="-1">
         <section class="store-hero" aria-labelledby="store-title">
-          <h1 class="visually-hidden" id="store-title">토리든 STORE</h1>
           <img src="../images/store/store-hero.webp" alt="다이브인 토너, 세럼, 수딩 크림" />
+          <div class="inner store-hero-copy">
+            <h1 id="store-title">토리든이 처음이라면?</h1>
+            <p>공식몰을 통해 다양한 혜택을 누려보세요</p>
+            <a class="hero-link" href="https://www.torriden.com/main/index.php">
+              공식몰 바로가기 <img src="../images/icons/store-hero-chevron.svg" alt="" width="12" height="20" />
+            </a>
+          </div>
         </section>
         <section class="sub-section store-section" aria-labelledby="trio-title">
           <div class="inner">
@@ -51,10 +59,9 @@
             <div class="store-feature">
               <img src="../images/store/hyaluronic-acid-trio.webp" alt="다이브인 히알루론산 토너, 세럼, 크림 3종 세트" loading="lazy" decoding="async" />
               <div>
-                <h3 class="editorial-title">수분 루틴을 하나의 패키지로.</h3>
+                <h3 class="editorial-title">수분 루틴을 하나의 패키지로</h3>
                 <p class="store-product-name"><span class="text-line">다이브인 저분자 히알루론산</span> 토너 300ml + 세럼 50ml + 크림 80ml</p>
                 <p>첫 단계부터 마무리까지 함께 살펴보는 다이브인 히알루론산 3종 구성입니다. 제품별 상세 성분과 사용 정보는 공식몰에서 확인하세요.</p>
-                <a class="primary-link" href="https://www.torriden.com/goods/goods_view.php?goodsNo=2439" aria-label="히알루론산 3종 세트 공식몰 상세 정보">자세히 보기</a>
               </div>
             </div>
           </div>
@@ -67,42 +74,28 @@
                 <img src="../images/store/hyaluronic-acid-trio.webp" alt="" loading="lazy" decoding="async" />
                 <h3 class="product-title">히알루론산 3종 세트</h3>
                 <p>토너 · 세럼 · 크림</p>
-                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2439">공식몰에서 보기<span class="visually-hidden"> · 히알루론산 3종 세트</span><img src="../images/icons/store-chevron-right.svg" alt="" /></a>
+                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2439">공식몰에서 보기<span class="visually-hidden"> · 히알루론산 3종 세트</span></a>
               </li>
               <li class="product-card">
                 <img src="../images/store/toner-and-serum-set.webp" alt="" loading="lazy" decoding="async" />
                 <h3 class="product-title">토너 &amp; 세럼 2종 세트</h3>
                 <p>토너 300ml · 세럼 50ml</p>
-                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2283">공식몰에서 보기<span class="visually-hidden"> · 토너 &amp; 세럼 2종 세트</span><img src="../images/icons/store-chevron-right.svg" alt="" /></a>
+                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2283">공식몰에서 보기<span class="visually-hidden"> · 토너 &amp; 세럼 2종 세트</span></a>
               </li>
               <li class="product-card">
                 <img src="../images/store/serum-and-soothing-cream-set.webp" alt="" loading="lazy" decoding="async" />
                 <h3 class="product-title">세럼 &amp; 수딩 크림 2종 세트</h3>
                 <p>세럼 50ml · 수딩 크림 100ml</p>
-                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2284">공식몰에서 보기<span class="visually-hidden"> · 세럼 &amp; 수딩 크림 2종 세트</span><img src="../images/icons/store-chevron-right.svg" alt="" /></a>
+                <a href="https://www.torriden.com/goods/goods_view.php?goodsNo=2284">공식몰에서 보기<span class="visually-hidden"> · 세럼 &amp; 수딩 크림 2종 세트</span></a>
               </li>
             </ul>
           </div>
         </section>
-        <section class="sub-section store-section" aria-labelledby="store-serum-title">
-          <div class="inner">
-            <h2 class="section-title" id="store-serum-title">HYDRATION IN A NEW TEXTURE</h2>
-            <div class="store-feature">
-              <img src="../images/store/hydration-bubble-serum.webp" alt="다이브인 수분 버블 세럼 115ml" loading="lazy" decoding="async" />
-              <div>
-                <h3 class="editorial-title"><span class="text-line">미세 수분 버블이 밀착하는</span> 새로운 데일리 케어.</h3>
-                <p class="store-product-name"><span class="text-line">다이브인 저분자 히알루론산</span> 수분 버블 세럼 115ml</p>
-                <p>수분 버블이 더해진 세럼으로 새로운 데일리 수분 케어를 만나보세요. 제품별 상세 성분과 사용 정보는 공식몰에서 확인할 수 있어요.</p>
-                <a class="primary-link" href="https://www.torriden.com/goods/goods_view.php?goodsNo=2361" aria-label="수분 버블 세럼 공식몰 상세 정보">자세히 보기</a>
-              </div>
-            </div>
-          </div>
-        </section>
         <section class="sub-section store-section store-outro" aria-labelledby="store-outro-title">
           <div class="inner">
-            <h2 class="editorial-title" id="store-outro-title">매일의 루틴을 토리든과 함께.</h2>
+            <h2 class="editorial-title" id="store-outro-title">매일의 루틴을 토리든과 함께</h2>
             <p>가격·구성·재고와 진행 중인 혜택은 공식 스토어에서 확인하세요.</p>
-            <a class="primary-link" href="https://www.torriden.com/main/index.php">토리든 공식 스토어 바로가기</a>
+            <a class="primary-link" href="https://www.torriden.com/main/index.php">공식 스토어 바로가기</a>
           </div>
         </section>
       </main>
@@ -153,10 +146,10 @@
             </p>
           </address>
           <p class="footer-copyright">
-            copyright &copy; www.torriden.com All rights reserved.
+            copyright &copy; www.torriden.com All rights reserved
           </p>
           <p class="footer-note">
-            개인 포트폴리오를 위한 비공식 리뉴얼 디자인입니다.
+            개인 포트폴리오를 위한 비공식 리뉴얼 디자인입니다
           </p>
         </div>
       </footer>

@@ -33,15 +33,26 @@ a:is(:hover, :focus-visible) > .header-logo {
   gap: 0 clamp(1rem, 4vw, 4rem);
 }
 
+.gnb li {
+  flex: none;
+  inline-size: 4.5rem;
+}
+
 .gnb a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  inline-size: 100%;
   min-height: 2.75rem;
   transition: font-weight var(--interaction-transition);
 }
 
 .gnb a:is(:hover, :focus-visible) {
   font-weight: var(--weight-extrabold);
+}
+
+.mobile-menu-toggle {
+  display: none;
 }
 
 @media (max-width: 760px) {
@@ -56,6 +67,111 @@ a:is(:hover, :focus-visible) > .header-logo {
   }
 
   .gnb {
-    gap: 0 1rem;
+    gap: 0 0.625rem;
+  }
+
+  .gnb li {
+    inline-size: 3.875rem;
+  }
+
+  header.has-mobile-menu {
+    position: relative;
+    z-index: 10;
+    background: var(--point-white);
+  }
+
+  .brand-page-shell > header.has-mobile-menu {
+    position: sticky;
+  }
+
+  .has-mobile-menu .inner {
+    min-height: 4.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .mobile-menu-toggle {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    gap: 0.3125rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--black-color01);
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle img {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: opacity var(--interaction-transition);
+  }
+
+  .mobile-menu-toggle::before,
+  .mobile-menu-toggle::after {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: block;
+    width: 1.375rem;
+    height: 0.125rem;
+    background: currentColor;
+    opacity: 0;
+    content: "";
+    transition: opacity var(--interaction-transition);
+  }
+
+  .mobile-menu-toggle::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .mobile-menu-toggle::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .mobile-menu-open .mobile-menu-toggle img {
+    opacity: 0;
+  }
+
+  .mobile-menu-open .mobile-menu-toggle::before,
+  .mobile-menu-open .mobile-menu-toggle::after {
+    opacity: 1;
+  }
+
+  .has-mobile-menu nav {
+    position: fixed;
+    z-index: 1;
+    inset: 0 0 0 auto;
+    overflow: auto;
+    width: min(82vw, 21rem);
+    padding: 5rem 1.5rem 2rem;
+    background: var(--point-white);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform var(--interaction-transition), visibility var(--interaction-transition);
+  }
+
+  .mobile-menu-open nav {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .mobile-menu-open::after {
+    position: fixed;
+    inset: 0;
+    background: var(--banner-shade);
+    content: "";
+  }
+
+  .has-mobile-menu nav .gnb {
+    display: grid;
+    gap: 0;
+  }
+
+  .has-mobile-menu nav .gnb li {
+    inline-size: auto;
+  }
+
+  .has-mobile-menu nav .gnb a {
+    justify-content: flex-start;
   }
 }
